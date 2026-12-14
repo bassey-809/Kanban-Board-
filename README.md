@@ -12,21 +12,31 @@ TaskFlow is a simple Kanban task board built with HTML, CSS and JavaScript. It o
 
 ![TaskFlow board on mobile](screenshots/board-mobile.png)
 
-## Features (Week 1)
+## Features
 
-- Header with the TaskFlow name and an "Add task" form (title input, priority dropdown and button – not functional yet)
+### Week 2 – Add, move and delete tasks
+- Tasks are stored in a JavaScript array – the single source of truth
+- A `render()` function rebuilds the board from the array every time something changes
+- Add a task with a title, priority and optional due date – the page does not reload
+- Empty task titles are rejected with an error message
+- Move tasks left and right between columns with the arrow buttons
+- Delete a task after confirming
+- Column counts always match the number of cards
+- One click listener on the board handles every button (event delegation with `data-id`)
+- Double-click a task title to edit it (Enter or click away to save, Escape to cancel)
+
+### Week 1 – Layout
+- Header with the TaskFlow name and an "Add task" form
 - Three labelled columns – To Do, In Progress and Done – each with a task count
-- Six sample task cards, each with a title, priority label and due date
 - Colour-coded priority labels (High, Medium, Low) using CSS variables
 - Columns placed side by side with CSS Grid (`grid-template-columns: repeat(3, 1fr)`)
 - Responsive layout: columns stack vertically on screens narrower than 700px
-- Semantic HTML with no inline styles
 
 ## Technologies Used
 
 - HTML5 – page structure
 - CSS3 – styling, CSS Grid, Flexbox, CSS variables and media queries
-- JavaScript – interactivity (coming in Week 2)
+- JavaScript – arrays, DOM manipulation and event handling
 - Git & GitHub – version control
 
 ## Project Structure
@@ -35,7 +45,7 @@ TaskFlow is a simple Kanban task board built with HTML, CSS and JavaScript. It o
 Kanban-Board-/
 ├── index.html      # Page structure
 ├── style.css       # Styles and layout
-├── script.js       # JavaScript (Week 2+)
+├── script.js       # Task data, render() and event listeners
 ├── screenshots/    # Screenshots of the board
 └── README.md
 ```
@@ -44,13 +54,14 @@ Kanban-Board-/
 
 1. Clone or download this repository.
 2. Open `index.html` in any modern browser.
+3. Add a task with the form, use ← and → to move it between columns, and Delete to remove it.
 
 No installation or build step is needed.
 
 ## Roadmap
 
 - [x] Week 1 – Kanban board layout with HTML & CSS
-- [ ] Week 2 – Add, move and delete tasks with JavaScript
+- [x] Week 2 – Add, move and delete tasks with JavaScript
 - [ ] Week 3 – Save tasks with localStorage, import starter data and search
 - [ ] Week 4 – Drag-and-drop, polish and deploy
 

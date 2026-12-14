@@ -230,6 +230,107 @@ p {
     background-color: var(--priority-low-bg);
 }
 
+/* ===== Form validation ===== */
+.task-date {
+    min-width: 0;
+}
+
+.input-error {
+    border-color: var(--priority-high);
+}
+
+.form-error {
+    flex-basis: 100%;
+    margin: 0;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--priority-high);
+}
+
+.form-error:empty {
+    display: none;
+}
+
+/* ===== Empty column ===== */
+.task-list:empty::before {
+    content: "No tasks here yet";
+    display: block;
+    padding: 1.5rem 1rem;
+    font-size: 0.9rem;
+    text-align: center;
+    color: var(--color-muted);
+    border: 2px dashed var(--color-border);
+    border-radius: var(--radius);
+}
+
+/* ===== Card buttons ===== */
+.task-actions {
+    display: flex;
+    gap: 0.4rem;
+    margin-top: 0.75rem;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--color-border);
+}
+
+.btn-icon {
+    padding: 0.25rem 0.6rem;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-text);
+    background-color: var(--color-column);
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn-icon:hover:not(:disabled) {
+    background-color: var(--color-border);
+}
+
+.btn-icon:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.btn-icon:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.btn-delete {
+    margin-left: auto;
+    color: var(--priority-high);
+    background-color: var(--priority-high-bg);
+    border-color: transparent;
+}
+
+.btn-delete:hover:not(:disabled) {
+    color: #ffffff;
+    background-color: var(--priority-high);
+}
+
+/* ===== Edit title (double-click) ===== */
+.task-title {
+    cursor: text;
+}
+
+.task-edit-input {
+    width: 100%;
+    margin-bottom: 0.6rem;
+    padding: 0.3rem 0.5rem;
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-text);
+    border: 2px solid var(--color-primary);
+    border-radius: 6px;
+}
+
+.task-edit-input:focus {
+    outline: none;
+}
+
 /* ===== Responsive (stretch goal) ===== */
 @media (max-width: 700px) {
     .app-header {

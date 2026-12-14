@@ -31,81 +31,38 @@
                 <option value="high">High</option>
             </select>
 
+            <label for="task-due" class="visually-hidden">Due date (optional)</label>
+            <input type="date" id="task-due" class="task-input task-date" name="due">
+
             <button type="submit" class="btn btn-primary">Add task</button>
+            <p class="form-error" id="form-error" role="alert"></p>
         </form>
     </header>
 
     <main class="board" id="board">
-        <!-- To Do column -->
+        <!-- Task cards are created by script.js from the tasks array -->
         <section class="column" data-status="todo" aria-labelledby="todo-heading">
             <div class="column-header">
                 <h2 class="column-title" id="todo-heading">To Do</h2>
-                <span class="column-count">(2)</span>
+                <span class="column-count" data-count="todo">(0)</span>
             </div>
-            <ul class="task-list">
-                <li class="task-card">
-                    <h3 class="task-title">Design the landing page wireframe</h3>
-                    <div class="task-meta">
-                        <span class="priority priority-high">High</span>
-                        <time class="task-due" datetime="2026-12-18">Due 18 Dec 2026</time>
-                    </div>
-                </li>
-                <li class="task-card">
-                    <h3 class="task-title">Write user stories for sprint 2</h3>
-                    <div class="task-meta">
-                        <span class="priority priority-low">Low</span>
-                        <time class="task-due" datetime="2026-12-22">Due 22 Dec 2026</time>
-                    </div>
-                </li>
-            </ul>
+            <ul class="task-list" data-list="todo"></ul>
         </section>
 
-        <!-- In Progress column -->
         <section class="column" data-status="doing" aria-labelledby="doing-heading">
             <div class="column-header">
                 <h2 class="column-title" id="doing-heading">In Progress</h2>
-                <span class="column-count">(2)</span>
+                <span class="column-count" data-count="doing">(0)</span>
             </div>
-            <ul class="task-list">
-                <li class="task-card">
-                    <h3 class="task-title">Build the board layout with CSS Grid</h3>
-                    <div class="task-meta">
-                        <span class="priority priority-medium">Medium</span>
-                        <time class="task-due" datetime="2026-12-16">Due 16 Dec 2026</time>
-                    </div>
-                </li>
-                <li class="task-card">
-                    <h3 class="task-title">Set up the Git repository</h3>
-                    <div class="task-meta">
-                        <span class="priority priority-high">High</span>
-                        <time class="task-due" datetime="2026-12-15">Due 15 Dec 2026</time>
-                    </div>
-                </li>
-            </ul>
+            <ul class="task-list" data-list="doing"></ul>
         </section>
 
-        <!-- Done column -->
         <section class="column" data-status="done" aria-labelledby="done-heading">
             <div class="column-header">
                 <h2 class="column-title" id="done-heading">Done</h2>
-                <span class="column-count">(2)</span>
+                <span class="column-count" data-count="done">(0)</span>
             </div>
-            <ul class="task-list">
-                <li class="task-card">
-                    <h3 class="task-title">Create project folder and files</h3>
-                    <div class="task-meta">
-                        <span class="priority priority-medium">Medium</span>
-                        <time class="task-due" datetime="2026-12-10">Due 10 Dec 2026</time>
-                    </div>
-                </li>
-                <li class="task-card">
-                    <h3 class="task-title">Choose the colour palette</h3>
-                    <div class="task-meta">
-                        <span class="priority priority-low">Low</span>
-                        <time class="task-due" datetime="2026-12-11">Due 11 Dec 2026</time>
-                    </div>
-                </li>
-            </ul>
+            <ul class="task-list" data-list="done"></ul>
         </section>
     </main>
 
