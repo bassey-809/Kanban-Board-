@@ -3,9 +3,112 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta name="description" content="TaskFlow - a simple Kanban board to organise tasks into To Do, In Progress and Done.">
+    <title>TaskFlow</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    
+    <header class="app-header">
+        <div class="brand">
+            <h1 class="app-title">TaskFlow</h1>
+            <p class="app-tagline">Collaborative Sprint &amp; Kanban Workspace</p>
+        </div>
+
+        <form class="task-form" id="task-form">
+            <label for="task-input" class="visually-hidden">Task title</label>
+            <input
+                type="text"
+                id="task-input"
+                class="task-input"
+                name="title"
+                placeholder="What needs to be done?"
+            >
+
+            <label for="task-priority" class="visually-hidden">Priority</label>
+            <select id="task-priority" class="task-select" name="priority">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+            </select>
+
+            <button type="submit" class="btn btn-primary">Add task</button>
+        </form>
+    </header>
+
+    <main class="board" id="board">
+        <!-- To Do column -->
+        <section class="column" data-status="todo" aria-labelledby="todo-heading">
+            <div class="column-header">
+                <h2 class="column-title" id="todo-heading">To Do</h2>
+                <span class="column-count">(2)</span>
+            </div>
+            <ul class="task-list">
+                <li class="task-card">
+                    <h3 class="task-title">Design the landing page wireframe</h3>
+                    <div class="task-meta">
+                        <span class="priority priority-high">High</span>
+                        <time class="task-due" datetime="2026-12-18">Due 18 Dec 2026</time>
+                    </div>
+                </li>
+                <li class="task-card">
+                    <h3 class="task-title">Write user stories for sprint 2</h3>
+                    <div class="task-meta">
+                        <span class="priority priority-low">Low</span>
+                        <time class="task-due" datetime="2026-12-22">Due 22 Dec 2026</time>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <!-- In Progress column -->
+        <section class="column" data-status="doing" aria-labelledby="doing-heading">
+            <div class="column-header">
+                <h2 class="column-title" id="doing-heading">In Progress</h2>
+                <span class="column-count">(2)</span>
+            </div>
+            <ul class="task-list">
+                <li class="task-card">
+                    <h3 class="task-title">Build the board layout with CSS Grid</h3>
+                    <div class="task-meta">
+                        <span class="priority priority-medium">Medium</span>
+                        <time class="task-due" datetime="2026-12-16">Due 16 Dec 2026</time>
+                    </div>
+                </li>
+                <li class="task-card">
+                    <h3 class="task-title">Set up the Git repository</h3>
+                    <div class="task-meta">
+                        <span class="priority priority-high">High</span>
+                        <time class="task-due" datetime="2026-12-15">Due 15 Dec 2026</time>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Done column -->
+        <section class="column" data-status="done" aria-labelledby="done-heading">
+            <div class="column-header">
+                <h2 class="column-title" id="done-heading">Done</h2>
+                <span class="column-count">(2)</span>
+            </div>
+            <ul class="task-list">
+                <li class="task-card">
+                    <h3 class="task-title">Create project folder and files</h3>
+                    <div class="task-meta">
+                        <span class="priority priority-medium">Medium</span>
+                        <time class="task-due" datetime="2026-12-10">Due 10 Dec 2026</time>
+                    </div>
+                </li>
+                <li class="task-card">
+                    <h3 class="task-title">Choose the colour palette</h3>
+                    <div class="task-meta">
+                        <span class="priority priority-low">Low</span>
+                        <time class="task-due" datetime="2026-12-11">Due 11 Dec 2026</time>
+                    </div>
+                </li>
+            </ul>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
 </body>
 </html>

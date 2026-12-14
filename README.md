@@ -1,42 +1,59 @@
-# TaskFlow – Task Management Board
+# TaskFlow – Collaborative Sprint & Kanban Workspace
 
-## About the Project
-TaskFlow is a simple task management board built using HTML, CSS, and JavaScript. It helps users organize tasks into three categories: To Do, In Progress, and Done.
+TaskFlow is a simple Kanban task board built with HTML, CSS and JavaScript. It organises tasks into three columns: **To Do**, **In Progress** and **Done**.
+
+## Screenshots
+
+**Desktop**
+
+![TaskFlow board on desktop](screenshots/board-desktop.png)
+
+**Mobile (375px)**
+
+![TaskFlow board on mobile](screenshots/board-mobile.png)
+
+## Features (Week 1)
+
+- Header with the TaskFlow name and an "Add task" form (title input, priority dropdown and button – not functional yet)
+- Three labelled columns – To Do, In Progress and Done – each with a task count
+- Six sample task cards, each with a title, priority label and due date
+- Colour-coded priority labels (High, Medium, Low) using CSS variables
+- Columns placed side by side with CSS Grid (`grid-template-columns: repeat(3, 1fr)`)
+- Responsive layout: columns stack vertically on screens narrower than 700px
+- Semantic HTML with no inline styles
 
 ## Technologies Used
-- HTML5 – Page structure
-- CSS3 – Styling and layout
-- JavaScript – Future interactivity
-- Git – Version control
+
+- HTML5 – page structure
+- CSS3 – styling, CSS Grid, Flexbox, CSS variables and media queries
+- JavaScript – interactivity (coming in Week 2)
+- Git & GitHub – version control
 
 ## Project Structure
+
 ```text
-task-management-board/
-│
-├── index.html
-├── style.css
-├── script.js
+Kanban-Board-/
+├── index.html      # Page structure
+├── style.css       # Styles and layout
+├── script.js       # JavaScript (Week 2+)
+├── screenshots/    # Screenshots of the board
 └── README.md
 ```
 
-## Features
-- Application header with the TaskFlow name.
-- Task input form.
-- Priority selection (Low, Medium, High).
-- Three task management columns:
-  - To Do
-  - In Progress
-  - Done
-- Sample task cards with priority labels and due dates.
+## How to Run
 
-## Getting Started
+1. Clone or download this repository.
+2. Open `index.html` in any modern browser.
 
-1. Clone or download the project.
-2. Open the project folder in Visual Studio Code.
-3. Open `index.html` in your browser.
+No installation or build step is needed.
 
-## Development Status
-The project is currently under development. The initial HTML structure and task input form have been created. Additional layout and styling will be implemented as development continues.
+## Roadmap
+
+- [x] Week 1 – Kanban board layout with HTML & CSS
+- [ ] Week 2 – Add, move and delete tasks with JavaScript
+- [ ] Week 3 – Save tasks with localStorage, import starter data and search
+- [ ] Week 4 – Drag-and-drop, polish and deploy
 
 ## Author
-Developed as part of an internship assignment.
+
+Daniel Bassey – built as part of the SkillMe Web Development Internship.
