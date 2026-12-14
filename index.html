@@ -3,66 +3,43 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="TaskFlow - a simple Kanban board to organise tasks into To Do, In Progress and Done.">
     <title>TaskFlow</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header class="app-header">
-        <div class="brand">
-            <h1 class="app-title">TaskFlow</h1>
-            <p class="app-tagline">Collaborative Sprint &amp; Kanban Workspace</p>
+    <header>
+        <div class="logo">
+            <h1>TaskFlow</h1>
+            <p>sprint board</p>
         </div>
 
-        <form class="task-form" id="task-form">
-            <label for="task-input" class="visually-hidden">Task title</label>
-            <input
-                type="text"
-                id="task-input"
-                class="task-input"
-                name="title"
-                placeholder="What needs to be done?"
-            >
-
-            <label for="task-priority" class="visually-hidden">Priority</label>
-            <select id="task-priority" class="task-select" name="priority">
+        <form id="task-form">
+            <input type="text" id="task-input" placeholder="New task..." aria-label="Task title">
+            <select id="task-priority" aria-label="Priority">
                 <option value="low">Low</option>
                 <option value="medium" selected>Medium</option>
                 <option value="high">High</option>
             </select>
-
-            <label for="task-due" class="visually-hidden">Due date (optional)</label>
-            <input type="date" id="task-due" class="task-input task-date" name="due">
-
-            <button type="submit" class="btn btn-primary">Add task</button>
-            <p class="form-error" id="form-error" role="alert"></p>
+            <input type="date" id="task-due" aria-label="Due date">
+            <button type="submit">Add task</button>
+            <p id="form-error"></p>
         </form>
     </header>
 
-    <main class="board" id="board">
-        <!-- Task cards are created by script.js from the tasks array -->
-        <section class="column" data-status="todo" aria-labelledby="todo-heading">
-            <div class="column-header">
-                <h2 class="column-title" id="todo-heading">To Do</h2>
-                <span class="column-count" data-count="todo">(0)</span>
-            </div>
-            <ul class="task-list" data-list="todo"></ul>
+    <main class="board">
+        <section class="column todo">
+            <h2>To Do <span class="count" id="count-todo">(0)</span></h2>
+            <ul class="task-list" data-status="todo"></ul>
         </section>
 
-        <section class="column" data-status="doing" aria-labelledby="doing-heading">
-            <div class="column-header">
-                <h2 class="column-title" id="doing-heading">In Progress</h2>
-                <span class="column-count" data-count="doing">(0)</span>
-            </div>
-            <ul class="task-list" data-list="doing"></ul>
+        <section class="column doing">
+            <h2>In Progress <span class="count" id="count-doing">(0)</span></h2>
+            <ul class="task-list" data-status="doing"></ul>
         </section>
 
-        <section class="column" data-status="done" aria-labelledby="done-heading">
-            <div class="column-header">
-                <h2 class="column-title" id="done-heading">Done</h2>
-                <span class="column-count" data-count="done">(0)</span>
-            </div>
-            <ul class="task-list" data-list="done"></ul>
+        <section class="column done">
+            <h2>Done <span class="count" id="count-done">(0)</span></h2>
+            <ul class="task-list" data-status="done"></ul>
         </section>
     </main>
 

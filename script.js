@@ -1,244 +1,123 @@
-// TaskFlow - Week 2: add, move and delete tasks with JavaScript.
-// The tasks array is the single source of truth. Never edit the cards
-// directly: change the array, then call render() to redraw the board.
+const statuses = ['todo', 'doing', 'done'];
 
-// Column order. Moving a task left or right just changes its index here.
-const STATUSES = ['todo', 'doing', 'done'];
-
-const PRIORITY_LABELS = {
-    low: 'Low',
-    medium: 'Medium',
-    high: 'High'
-};
-
-// Sample tasks (these replace the hard-coded cards from Week 1).
 let tasks = [
-    { id: 1, title: 'Design the landing page wireframe', priority: 'high', status: 'todo', due: '2026-12-18' },
-    { id: 2, title: 'Write user stories for sprint 2', priority: 'low', status: 'todo', due: '2026-12-22' },
-    { id: 3, title: 'Build the board layout with CSS Grid', priority: 'medium', status: 'doing', due: '2026-12-16' },
-    { id: 4, title: 'Set up the Git repository', priority: 'high', status: 'doing', due: '2026-12-15' },
-    { id: 5, title: 'Create project folder and files', priority: 'medium', status: 'done', due: '2026-12-10' },
-    { id: 6, title: 'Choose the colour palette', priority: 'low', status: 'done', due: '2026-12-11' }
+    { id: 1, title: 'Read MDN page on event delegation', priority: 'medium', status: 'todo', due: '2026-12-17' },
+    { id: 2, title: 'Fix header spacing on mobile', priority: 'low', status: 'todo', due: '' },
+    { id: 3, title: 'Write the render function', priority: 'high', status: 'doing', due: '2026-12-15' },
+    { id: 4, title: 'Add move and delete buttons', priority: 'high', status: 'doing', due: '2026-12-16' },
+    { id: 5, title: 'Push week 1 to GitHub', priority: 'medium', status: 'done', due: '2026-12-12' },
+    { id: 6, title: 'Set up project folder', priority: 'low', status: 'done', due: '2026-12-10' }
 ];
 
-// ===== DOM references =====
-const board = document.getElementById('board');
-const form = document.getElementById('task-form');
-const titleInput = document.getElementById('task-input');
-const prioritySelect = document.getElementById('task-priority');
-const dueInput = document.getElementById('task-due');
-const formError = document.getElementById('form-error');
+const board = document.querySelector('.board');
+const form = document.querySelector('#task-form');
+const titleInput = document.querySelector('#task-input');
+const priorityInput = document.querySelector('#task-priority');
+const dueInput = document.querySelector('#task-due');
+const errorMsg = document.querySelector('#form-error');
 
-// ===== Helpers =====
-
-// Turn "2026-12-18" into "18 Dec 2026".
-function formatDate(isoDate) {
-    const [year, month, day] = isoDate.split('-').map(Number);
+function formatDate(dateStr) {
+    // new Date('2026-12-18') is read as UTC and can show the day before, so build it from the parts
+    const [year, month, day] = dateStr.split('-');
     const date = new Date(year, month - 1, day);
     return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 }
 
-function findTask(id) {
-    return tasks.find(task => task.id === id);
-}
-
-// Build one task card element from a task object.
-function createCard(task) {
-    const card = document.createElement('li');
-    card.className = 'task-card';
-    card.dataset.id = task.id;
-
-    const title = document.createElement('h3');
-    title.className = 'task-title';
-    title.textContent = task.title;
-    title.title = 'Double-click to edit';
-
-    const meta = document.createElement('div');
-    meta.className = 'task-meta';
-
-    const priority = document.createElement('span');
-    priority.className = `priority priority-${task.priority}`;
-    priority.textContent = PRIORITY_LABELS[task.priority];
-
-    const due = document.createElement('time');
-    due.className = 'task-due';
-    if (task.due) {
-        due.dateTime = task.due;
-        due.textContent = `Due ${formatDate(task.due)}`;
-    } else {
-        due.textContent = 'No due date';
-    }
-
-    meta.append(priority, due);
-
-    const actions = document.createElement('div');
-    actions.className = 'task-actions';
-
-    const index = STATUSES.indexOf(task.status);
-
-    const leftBtn = createButton('move-left', '←', `Move "${task.title}" left`);
-    leftBtn.disabled = index === 0;
-
-    const rightBtn = createButton('move-right', '→', `Move "${task.title}" right`);
-    rightBtn.disabled = index === STATUSES.length - 1;
-
-    const deleteBtn = createButton('delete', 'Delete', `Delete "${task.title}"`);
-    deleteBtn.classList.add('btn-delete');
-
-    actions.append(leftBtn, rightBtn, deleteBtn);
-    card.append(title, meta, actions);
-    return card;
-}
-
-function createButton(action, text, label) {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'btn-icon';
-    button.dataset.action = action;
-    button.textContent = text;
-    button.setAttribute('aria-label', label);
-    button.title = label;
-    return button;
-}
-
-// ===== Render =====
-
-// Clear every column, then add a card for each task in that column
-// and update the column counts so they always match the data.
 function render() {
-    STATUSES.forEach(status => {
-        const list = board.querySelector(`[data-list="${status}"]`);
-        const count = board.querySelector(`[data-count="${status}"]`);
+    statuses.forEach(status => {
+        const list = document.querySelector(`.task-list[data-status="${status}"]`);
         const columnTasks = tasks.filter(task => task.status === status);
 
         list.innerHTML = '';
-        columnTasks.forEach(task => list.appendChild(createCard(task)));
-        count.textContent = `(${columnTasks.length})`;
+
+        columnTasks.forEach(task => {
+            const card = document.createElement('li');
+            card.className = 'task-card';
+            card.dataset.id = task.id;
+
+            const due = task.due ? 'Due ' + formatDate(task.due) : 'No due date';
+
+            card.innerHTML = `
+                <h3 class="task-title" title="Double-click to edit"></h3>
+                <div class="task-info">
+                    <span class="priority priority-${task.priority}">${task.priority}</span>
+                    <span class="due">${due}</span>
+                </div>
+                <div class="task-buttons">
+                    <button data-action="left" title="Move left" ${status === 'todo' ? 'disabled' : ''}>&larr;</button>
+                    <button data-action="right" title="Move right" ${status === 'done' ? 'disabled' : ''}>&rarr;</button>
+                    <button data-action="delete" class="delete-btn">Delete</button>
+                </div>
+            `;
+
+            // title is set with textContent so typing html in the form can't break the page
+            card.querySelector('.task-title').textContent = task.title;
+
+            list.appendChild(card);
+        });
+
+        document.querySelector(`#count-${status}`).textContent = `(${columnTasks.length})`;
     });
 }
 
-// ===== Actions =====
-
-function addTask(title, priority, due) {
-    tasks.push({
-        id: Date.now(),
-        title,
-        priority,
-        status: 'todo',
-        due
-    });
-    render();
-}
-
-function moveTask(id, direction) {
-    const task = findTask(id);
-    if (!task) return;
-
-    const newIndex = STATUSES.indexOf(task.status) + direction;
-    if (newIndex < 0 || newIndex >= STATUSES.length) return;
-
-    task.status = STATUSES[newIndex];
-    render();
-}
-
-function deleteTask(id) {
-    const task = findTask(id);
-    if (!task) return;
-
-    if (confirm(`Delete "${task.title}"?`)) {
-        tasks = tasks.filter(t => t.id !== id);
-        render();
-    }
-}
-
-// ===== Event listeners =====
-
-// Add a new task without reloading the page.
-form.addEventListener('submit', event => {
-    event.preventDefault();
+form.addEventListener('submit', e => {
+    e.preventDefault();
 
     const title = titleInput.value.trim();
-    if (title === '') {
-        formError.textContent = 'Please enter a task title.';
-        titleInput.classList.add('input-error');
-        titleInput.focus();
+    if (!title) {
+        errorMsg.textContent = "Task title can't be empty";
         return;
     }
 
-    addTask(title, prioritySelect.value, dueInput.value);
+    tasks.push({
+        id: Date.now(),
+        title: title,
+        priority: priorityInput.value,
+        status: 'todo',
+        due: dueInput.value
+    });
 
+    errorMsg.textContent = '';
     form.reset();
-    formError.textContent = '';
-    titleInput.classList.remove('input-error');
-    titleInput.focus();
+    render();
 });
 
-// Clear the error message as soon as the user starts typing.
-titleInput.addEventListener('input', () => {
-    formError.textContent = '';
-    titleInput.classList.remove('input-error');
-});
+// one listener for all the card buttons, even the ones added later
+board.addEventListener('click', e => {
+    const btn = e.target.closest('button');
+    if (!btn) return;
 
-// Event delegation: one click listener on the board handles every card button,
-// including buttons on cards that are created later.
-board.addEventListener('click', event => {
-    const button = event.target.closest('button[data-action]');
-    if (!button) return;
+    const id = Number(btn.closest('.task-card').dataset.id);
+    const task = tasks.find(t => t.id === id);
+    const action = btn.dataset.action;
 
-    const card = button.closest('.task-card');
-    const id = Number(card.dataset.id);
-
-    switch (button.dataset.action) {
-        case 'move-left':
-            moveTask(id, -1);
-            break;
-        case 'move-right':
-            moveTask(id, 1);
-            break;
-        case 'delete':
-            deleteTask(id);
-            break;
-    }
-});
-
-// Stretch goal: double-click a task title to edit it.
-// Enter or clicking away saves, Escape cancels. Empty titles are ignored.
-board.addEventListener('dblclick', event => {
-    const titleEl = event.target.closest('.task-title');
-    if (!titleEl) return;
-
-    const card = titleEl.closest('.task-card');
-    const task = findTask(Number(card.dataset.id));
-    if (!task) return;
-
-    const input = document.createElement('input');
-    input.type = 'text';
-    input.className = 'task-edit-input';
-    input.value = task.title;
-    input.setAttribute('aria-label', 'Edit task title');
-
-    let finished = false;
-    function finish(save) {
-        if (finished) return;
-        finished = true;
-
-        const newTitle = input.value.trim();
-        if (save && newTitle !== '') {
-            task.title = newTitle;
+    if (action === 'delete') {
+        if (confirm(`Delete "${task.title}"?`)) {
+            tasks = tasks.filter(t => t.id !== id);
         }
+    } else {
+        let index = statuses.indexOf(task.status);
+        index += action === 'right' ? 1 : -1;
+
+        if (index >= 0 && index < statuses.length) {
+            task.status = statuses[index];
+        }
+    }
+
+    render();
+});
+
+board.addEventListener('dblclick', e => {
+    if (!e.target.classList.contains('task-title')) return;
+
+    const id = Number(e.target.closest('.task-card').dataset.id);
+    const task = tasks.find(t => t.id === id);
+
+    const newTitle = prompt('Edit task', task.title);
+    if (newTitle && newTitle.trim()) {
+        task.title = newTitle.trim();
         render();
     }
-
-    input.addEventListener('keydown', e => {
-        if (e.key === 'Enter') finish(true);
-        if (e.key === 'Escape') finish(false);
-    });
-    input.addEventListener('blur', () => finish(true));
-
-    titleEl.replaceWith(input);
-    input.focus();
-    input.select();
 });
 
-// Draw the board for the first time.
 render();
